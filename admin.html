@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <title>Admin Dashboard</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%, #f8fafc 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    padding: 1rem;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Animated background particles */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 60% 30%, rgba(16, 185, 129, 0.1) 2px, transparent 2px),
+        radial-gradient(circle at 30% 70%, rgba(236, 72, 153, 0.1) 2px, transparent 2px);
+    background-size: 50px 50px, 80px 80px, 60px 60px, 70px 70px;
+    animation: particleFloat 20s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes particleFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(1deg); }
+    50% { transform: translateY(-20px) rotate(-1deg); }
+    75% { transform: translateY(-10px) rotate(0.5deg); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 25px -5px rgba(0, 0, 0, 0.08),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4, #10b981);
+    background-size: 300% 300%;
+    animation: gradientShift 4s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1e293b, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sections */
+.section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 25px -5px rgba(0, 0, 0, 0.08),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInScale 0.8s ease-out;
+    animation-fill-mode: both;
+}
+
+.section:nth-child(2) { animation-delay: 0.2s; }
+.section:nth-child(3) { animation-delay: 0.4s; }
+.section:nth-child(4) { animation-delay: 0.6s; }
+.section:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.section:hover::before {
+    transform: scaleX(1);
+}
+
+.section h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section h2::before {
+    content: '📋';
+    font-size: 1.2em;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+    60% { transform: translateY(-3px); }
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    transform: translateY(-1px);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Button styling */
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0.25rem;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+    transform: translateY(0px);
+}
+
+/* Primary button */
+button[type="submit"], button:not([class]) {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+button[type="submit"]:hover, button:not([class]):hover {
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+/* History button */
+.history-btn {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+}
+
+.history-btn:hover {
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4) !important;
+}
+
+/* Logout button */
+button[onclick*="index.html"] {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+}
+
+button[onclick*="index.html"]:hover {
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Post items */
+.post-item {
+    background: rgba(248, 250, 252, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #6366f1;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.post-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #6366f1, #8b5cf6);
+    transition: width 0.3s ease;
+}
+
+.post-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.post-item:hover::before {
+    width: 8px;
+}
+
+/* File links */
+.file-link {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.file-link:hover {
+    color: #4f46e5;
+    transform: translateX(3px);
+}
+
+/* Modal styling */
+#historyModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+#historyModal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#historyModal > div {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    padding: 2rem;
+    max-width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+    min-width: 300px;
+    transform: scale(0.9) translateY(50px);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+#historyModal.show > div {
+    transform: scale(1) translateY(0);
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .section {
+        padding: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 0.5rem;
+    }
+    
+    .container {
+        padding: 0;
+    }
+    
+    .header {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+    
+    .section {
+        padding: 1.25rem;
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .section h2 {
+        font-size: 1.5rem;
+    }
+    
+    .header-buttons {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    button {
+        padding: 0.875rem 1.25rem;
+        font-size: 0.9rem;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    input, textarea, select {
+        padding: 0.875rem;
+        font-size: 0.95rem;
+    }
+    
+    .post-item {
+        padding: 1.25rem;
+    }
+    
+    #historyModal > div {
+        padding: 1.5rem;
+        border-radius: 16px;
+        min-width: unset;
+        width: 95%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+    
+    .section {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+    
+    .section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+    
+    button {
+        padding: 0.75rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    input, textarea, select {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+    
+    .post-item {
+        padding: 1rem;
+        border-radius: 8px;
+    }
+    
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+    
+    #historyModal > div {
+        padding: 1rem;
+        border-radius: 12px;
+        width: 98%;
+        max-height: 85%;
+    }
+}
+
+@media (max-width: 320px) {
+    h1 {
+        font-size: 1.4rem;
+    }
+    
+    .section h2 {
+        font-size: 1.2rem;
+    }
+    
+    button {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+    
+    .section {
+        padding: 0.75rem;
+    }
+    
+    .header {
+        padding: 0.75rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    body::before,
+    body::after {
+        display: none;
+    }
+    
+    .section {
+        background: white;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    button {
+        display: none;
+    }
+}
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Admin Dashboard</h1>
+            <div class="header-buttons">
+                <button class="history-btn" onclick="showHistory()">View History (30 days)</button>
+                <button onclick="showQRGenerator()">QR Code Generator</button>
+                <button onclick="window.location.href='index.html'">Logout</button>
+            </div>
+        </div>
+
+        <!-- QR Code Generator Section -->
+        <div class="section" id="qrSection" style="display: none;">
+            <h2>QR Code Generator</h2>
+            <div class="qr-generator" style="background: #f8fafc; border-radius: 15px; padding: 2rem; margin-bottom: 2rem; border: 1px solid #e2e8f0;">
+                <div class="form-group">
+                    <label for="qrRole">Select Role:</label>
+                    <select id="qrRole" class="form-input" onchange="updateQRPlaceholder()" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                        <option value="">Choose a role...</option>
+                        <option value="admin">Admin</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="student">Student</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="qrCode">Login Code:</label>
+                    <input type="text" id="qrCode" class="form-input" placeholder="Enter login code" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                </div>
+
+                <div class="form-group">
+                    <label for="qrName">Name/Description (Optional):</label>
+                    <input type="text" id="qrName" class="form-input" placeholder="e.g., John Doe, Math Teacher" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid #e5e7eb; border-radius: 12px; font-size: 1rem;">
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button type="button" onclick="generateQRCode()">Generate QR Code</button>
+                    <button type="button" onclick="hideQRGenerator()" style="background: rgba(100, 116, 139, 0.1) !important; color: #64748b !important; box-shadow: none !important;">Close QR Generator</button>
+                </div>
+            </div>
+
+            <!-- QR Code Display -->
+            <div id="qrDisplay" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;"></div>
+        </div>
+
+        <div class="section">
+            <h2>Post Holidays</h2>
+            <form id="holidayForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="holidayText">Holiday Information:</label>
+                    <textarea id="holidayText" name="text" placeholder="Enter holiday information" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="holidayFile">Attach File (optional):</label>
+                    <input type="file" id="holidayFile" name="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif">
+                </div>
+                <div class="form-group">
+                    <label for="holidayDays">Display for (days):</label>
+                    <input type="number" id="holidayDays" name="displayDays" placeholder="Enter number of days (optional)" min="1">
+                </div>
+                <button type="submit">Post Holiday</button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2>Post Payment Dues</h2>
+            <form id="paymentForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="paymentClass">Class:</label>
+                    <input type="text" id="paymentClass" name="classCode" placeholder="Class (e.g., 1a, 2b, 3c)" required>
+                </div>
+                <div class="form-group">
+                    <label for="rollNumbers">Roll Numbers (optional):</label>
+                    <input type="text" id="rollNumbers" name="rollNumbers" placeholder="Enter roll numbers separated by commas (e.g., 1,5,10) - leave empty for all students">
+                </div>
+                <div class="form-group">
+                    <label for="paymentText">Payment Due Information:</label>
+                    <textarea id="paymentText" name="text" placeholder="Enter payment due information" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="paymentFile">Attach File (optional):</label>
+                    <input type="file" id="paymentFile" name="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif">
+                </div>
+                <div class="form-group">
+                    <label for="paymentDays">Display for (days):</label>
+                    <input type="number" id="paymentDays" name="displayDays" placeholder="Enter number of days (optional)" min="1">
+                </div>
+                <button type="submit">Post Payment Due</button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2>Post Key Information</h2>
+            <form id="keyInfoForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="keyInfoText">Key Information:</label>
+                    <textarea id="keyInfoText" name="text" placeholder="Enter key information" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="keyInfoFile">Attach File (optional):</label>
+                    <input type="file" id="keyInfoFile" name="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif">
+                </div>
+                <div class="form-group">
+                    <label for="keyInfoDays">Display for (days):</label>
+                    <input type="number" id="keyInfoDays" name="displayDays" placeholder="Enter number of days (optional)" min="1">
+                </div>
+                <button type="submit">Post Key Information</button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2>Current Posts</h2>
+            <button onclick="loadData()">Refresh</button>
+            <div id="currentPosts"></div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border-radius:5px; max-width:80%; max-height:80%; overflow-y:auto;">
+            <h3>Admin History (Last 30 Days)</h3>
+            <div id="historyContent"></div>
+            <button onclick="closeHistory()">Close</button>
+        </div>
+    </div>
+    <script>
+        // Clear form data on page load
+window.addEventListener('load', function() {
+    document.querySelectorAll('input').forEach(input => {
+        input.value = '';
+        input.setAttribute('autocomplete', 'off');
+    });
+    
+    if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, null, window.location.href);
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const sensitiveInputs = document.querySelectorAll('input[data-private="true"]');
+    
+    sensitiveInputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.value = '';
+        });
+        
+        input.addEventListener('copy', function(e) {
+            e.preventDefault();
+        });
+        
+        input.addEventListener('cut', function(e) {
+            e.preventDefault();
+        });
+    });
+});
+
+const API_BASE = `${window.location.origin}/api`;
+
+// QR Code Generator Functions
+function showQRGenerator() {
+    document.getElementById('qrSection').style.display = 'block';
+    document.getElementById('qrSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+function hideQRGenerator() {
+    document.getElementById('qrSection').style.display = 'none';
+    // Clear form
+    document.getElementById('qrRole').value = '';
+    document.getElementById('qrCode').value = '';
+    document.getElementById('qrName').value = '';
+    document.getElementById('qrDisplay').innerHTML = '';
+}
+
+function updateQRPlaceholder() {
+    const role = document.getElementById('qrRole').value;
+    const codeInput = document.getElementById('qrCode');
+    
+    const placeholders = {
+        admin: '222p1a0521',
+        faculty: '222p-101a (example)',
+        student: '222p-1a-10 (example)'
+    };
+    
+    codeInput.placeholder = placeholders[role] || 'Enter login code';
+    codeInput.value = '';
+}
+
+function validateQRCode(role, code) {
+    let isValid = false;
+    let errorMessage = '';
+
+    switch(role) {
+        case 'admin':
+            isValid = code === '222p1a0521';
+            errorMessage = 'Admin code must be: 222p1a0521';
+            break;
+        case 'faculty':
+            isValid = /^222p-\d+[a-z]$/i.test(code);
+            errorMessage = 'Faculty code format: 222p-[numbers][letter] (e.g., 222p-101a)';
+            break;
+        case 'student':
+            isValid = /^222p-\d+[a-z]-\d+$/i.test(code);
+            errorMessage = 'Student code format: 222p-[year][section]-[roll] (e.g., 222p-1a-10)';
+            break;
+    }
+
+    if (!isValid) {
+        alert(errorMessage);
+    }
+
+    return isValid;
+}
+
+function generateQRCode() {
+    const role = document.getElementById('qrRole').value;
+    const code = document.getElementById('qrCode').value.trim();
+    const name = document.getElementById('qrName').value.trim();
+
+    if (!role) {
+        alert('Please select a role');
+        return;
+    }
+
+    if (!code) {
+        alert('Please enter a login code');
+        return;
+    }
+
+    // Validate code format
+    if (!validateQRCode(role, code)) {
+        return;
+    }
+
+    // Get the current domain for QR URL
+    const currentDomain = window.location.origin;
+    const qrUrl = `${currentDomain}/schoollogin.html?role=${role}&code=${encodeURIComponent(code)}`;
+    const displayName = name || `${role.charAt(0).toUpperCase() + role.slice(1)} User`;
+    
+    const qrDisplay = document.getElementById('qrDisplay');
+    const qrId = 'qr_' + Date.now();
+    
+    // Role-specific styling
+    const roleStyles = {
+        admin: { color: '#ef4444', icon: 'fas fa-user-shield', border: '#ef4444' },
+        faculty: { color: '#f59e0b', icon: 'fas fa-chalkboard-teacher', border: '#f59e0b' },
+        student: { color: '#10b981', icon: 'fas fa-user-graduate', border: '#10b981' }
+    };
+    
+    const style = roleStyles[role];
+    
+    const qrCard = `
+        <div style="background: white; border-radius: 15px; padding: 2rem; text-align: center; 
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); border: 1px solid #e2e8f0; 
+                    border-left: 5px solid ${style.border};">
+            <h3 style="font-size: 1.3rem; font-weight: 600; color: #374151; margin-bottom: 1rem; 
+                       display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                <i class="${style.icon}" style="color: ${style.color};"></i>
+                ${displayName}
+            </h3>
+            <div style="margin: 1.5rem 0; padding: 1rem; background: #f8fafc; border-radius: 10px;">
+                <canvas id="${qrId}" style="border-radius: 8px;"></canvas>
+            </div>
+            <div style="background: #f1f5f9; border-radius: 8px; padding: 1rem; margin-top: 1rem; 
+                        font-size: 0.9rem; color: #64748b; border-left: 4px solid ${style.color};">
+                <strong>Code:</strong> ${code}<br>
+                <strong>Role:</strong> ${role.charAt(0).toUpperCase() + role.slice(1)}<br>
+                <strong>URL:</strong> <small style="word-break: break-all;">${qrUrl}</small>
+            </div>
+            <button onclick="downloadQR('${qrId}', '${displayName.replace(/\s+/g, '_')}_QR_Code')" 
+                    style="background: linear-gradient(135deg, #10b981, #059669); color: white; 
+                           border: none; padding: 0.7rem 1.5rem; border-radius: 8px; font-size: 0.9rem; 
+                           font-weight: 600; cursor: pointer; margin-top: 1rem; display: flex; 
+                           align-items: center; justify-content: center; gap: 0.5rem; 
+                           transition: all 0.3s ease;">
+                <i class="fas fa-download"></i>
+                Download QR Code
+            </button>
+        </div>
+    `;
+
+    qrDisplay.innerHTML = qrCard;
+
+    // Generate the QR code
+    setTimeout(() => {
+        try {
+            const qr = new QRious({
+                element: document.getElementById(qrId),
+                value: qrUrl,
+                size: 200,
+                level: 'M',
+                background: 'white',
+                foreground: '#1f2937'
+            });
+            console.log('QR Code generated successfully for:', qrUrl);
+        } catch (error) {
+            console.error('Error generating QR code:', error);
+            alert('Error generating QR code. Please try again.');
+        }
+    }, 100);
+
+    // Clear form
+    document.getElementById('qrCode').value = '';
+    document.getElementById('qrName').value = '';
+}
+
+function downloadQR(canvasId, filename) {
+    try {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) {
+            alert('QR code not found. Please generate it first.');
+            return;
+        }
+        
+        const link = document.createElement('a');
+        link.download = filename + '.png';
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    } catch (error) {
+        console.error('Error downloading QR code:', error);
+        alert('Error downloading QR code. Please try again.');
+    }
+}
+
+// Handle holiday form submission
+document.getElementById('holidayForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    try {
+        const response = await fetch(`${API_BASE}/holidays`, {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            alert('Holiday posted successfully!');
+            this.reset();
+            loadData();
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Network error: ' + error.message);
+    }
+});
+
+// Handle payment form submission
+document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const classCode = document.getElementById('paymentClass').value.trim().toLowerCase();
+    
+    if (!classCode.match(/^\d+[a-z]$/)) {
+        alert('Please enter class in correct format (e.g., 1a, 2b, 3c)');
+        return;
+    }
+
+    const formData = new FormData(this);
+    formData.set('classCode', classCode);
+    
+    try {
+        const response = await fetch(`${API_BASE}/payment-dues`, {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            alert('Payment due posted successfully!');
+            this.reset();
+            loadData();
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Network error: ' + error.message);
+    }
+});
+
+// Handle key info form submission
+document.getElementById('keyInfoForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    
+    try {
+        const response = await fetch(`${API_BASE}/key-info`, {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+        if (result.success) {
+            alert('Key information posted successfully!');
+            this.reset();
+            loadData();
+        } else {
+            alert('Error: ' + result.error);
+        }
+    } catch (error) {
+        alert('Network error: ' + error.message);
+    }
+});
+
+async function loadData() {
+    try {
+        const response = await fetch(`${API_BASE}/data`);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('Admin loaded data:', data);
+        displayCurrentPosts(data);
+    } catch (error) {
+        console.error('Error loading data:', error);
+        document.getElementById('currentPosts').innerHTML = 
+            '<p>Error loading data. Make sure the server is running.</p>';
+    }
+}
+
+function displayCurrentPosts(data) {
+    let html = '';
+    
+    // Display holidays
+    html += '<h3>Holidays (' + (data.holidays ? data.holidays.length : 0) + ')</h3>';
+    if (data.holidays && data.holidays.length > 0) {
+        data.holidays.slice().reverse().forEach(post => {
+            html += `<div class="post-item">
+                <strong>${post.date}:</strong> ${post.text}
+                ${post.file ? `<br><a href="${post.file}" target="_blank" class="file-link">📎 ${post.fileName}</a>` : ''}
+                ${post.expiryDate ? `<br><small>Expires: ${new Date(post.expiryDate).toLocaleString()}</small>` : ''}
+            </div>`;
+        });
+    } else {
+        html += '<p>No holidays posted</p>';
+    }
+
+    // Display payment dues by class
+    html += '<h3>Payment Dues</h3>';
+    const classes = data.paymentDues ? Object.keys(data.paymentDues) : [];
+    if (classes.length > 0) {
+        classes.sort().forEach(classCode => {
+            html += `<h4>Class ${classCode.toUpperCase()}</h4>`;
+            if (data.paymentDues[classCode] && data.paymentDues[classCode].length > 0) {
+                data.paymentDues[classCode].slice().reverse().forEach(post => {
+                    html += `<div class="post-item">
+                        <strong>${post.date}:</strong> ${post.text}
+                        ${post.rollNumbers && post.rollNumbers.length > 0 ? `<br><small>For Roll Numbers: ${post.rollNumbers.join(', ')}</small>` : '<br><small>For All Students</small>'}
+                        ${post.file ? `<br><a href="${post.file}" target="_blank" class="file-link">📎 ${post.fileName}</a>` : ''}
+                        ${post.expiryDate ? `<br><small>Expires: ${new Date(post.expiryDate).toLocaleString()}</small>` : ''}
+                    </div>`;
+                });
+            }
+        });
+    } else {
+        html += '<p>No payment dues posted</p>';
+    }
+
+    // Display key information
+    html += '<h3>Key Information (' + (data.keyInfo ? data.keyInfo.length : 0) + ')</h3>';
+    if (data.keyInfo && data.keyInfo.length > 0) {
+        data.keyInfo.slice().reverse().forEach(post => {
+            html += `<div class="post-item">
+                <strong>${post.date}:</strong> ${post.text}
+                ${post.file ? `<br><a href="${post.file}" target="_blank" class="file-link">📎 ${post.fileName}</a>` : ''}
+                ${post.expiryDate ? `<br><small>Expires: ${new Date(post.expiryDate).toLocaleString()}</small>` : ''}
+            </div>`;
+        });
+    } else {
+        html += '<p>No key information posted</p>';
+    }
+
+    // Display faculty posts summary
+    html += '<h3>Faculty Posts Summary</h3>';
+    const facultyClasses = data.facultyPosts ? Object.keys(data.facultyPosts) : [];
+    if (facultyClasses.length > 0) {
+        facultyClasses.sort().forEach(classCode => {
+            const classPosts = data.facultyPosts[classCode];
+            const homeworkCount = classPosts.homework ? classPosts.homework.length : 0;
+            const assignmentCount = classPosts.assignment ? classPosts.assignment.length : 0;
+            const subjectCount = classPosts.subject ? classPosts.subject.length : 0;
+            
+            html += `<p><strong>Class ${classCode.toUpperCase()}:</strong> 
+                     ${homeworkCount} homework, 
+                     ${assignmentCount} assignments, 
+                     ${subjectCount} subject info posts</p>`;
+        });
+    } else {
+        html += '<p>No faculty posts yet</p>';
+    }
+
+    // Display assignments summary
+    html += '<h3>Assignments Summary</h3>';
+    const assignmentClasses = data.assignments ? Object.keys(data.assignments) : [];
+    if (assignmentClasses.length > 0) {
+        assignmentClasses.sort().forEach(classCode => {
+            const assignments = data.assignments[classCode];
+            html += `<p><strong>Class ${classCode.toUpperCase()}:</strong> ${assignments.length} assignment(s)</p>`;
+        });
+    } else {
+        html += '<p>No assignments created yet</p>';
+    }
+
+    document.getElementById('currentPosts').innerHTML = html;
+}
+
+async function showHistory() {
+    try {
+        const response = await fetch(`${API_BASE}/history/admin`);
+        const history = await response.json();
+        
+        let html = '';
+        if (history.length > 0) {
+            history.reverse().forEach(post => {
+                html += `<div class="post-item">
+                    <strong>Type:</strong> ${post.type}<br>
+                    <strong>Date:</strong> ${post.date}<br>
+                    <strong>Content:</strong> ${post.text}
+                    ${post.file ? `<br><a href="${post.file}" target="_blank" class="file-link">📎 ${post.fileName}</a>` : ''}
+                </div>`;
+            });
+        } else {
+            html = '<p>No history found for the last 30 days.</p>';
+        }
+        
+        document.getElementById('historyContent').innerHTML = html;
+        document.getElementById('historyModal').style.display = 'block';
+    } catch (error) {
+        alert('Error loading history: ' + error.message);
+    }
+}
+
+function closeHistory() {
+    document.getElementById('historyModal').style.display = 'none';
+}
+
+// Load data when page loads
+window.onload = function() {
+    loadData();
+    
+    // Clear form data
+    document.querySelectorAll('input').forEach(input => {
+        input.value = '';
+        input.setAttribute('autocomplete', 'off');
+    });
+};
+    </script>
+</body>
+</html>

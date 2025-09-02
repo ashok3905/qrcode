@@ -1,0 +1,268 @@
+{
+  "holidays": [],
+  "paymentDues": {
+    "1a": [
+      {
+        "id": 1753758289494,
+        "text": "35322234",
+        "date": "29/7/2025, 8:34:49 am",
+        "file": null,
+        "fileName": null,
+        "rollNumbers": [
+          "10"
+        ],
+        "expiryDate": null
+      }
+    ],
+    "7c": []
+  },
+  "keyInfo": [],
+  "facultyPosts": {},
+  "assignments": {
+    "2c": [],
+    "1a": [
+      {
+        "id": 1756692637133,
+        "title": "maths assignment",
+        "classCode": "1a",
+        "facultyCode": "222p-1a",
+        "questions": [
+          {
+            "question": "2+3=?",
+            "options": {
+              "a": "6",
+              "b": "5",
+              "c": "0",
+              "d": "05"
+            },
+            "correctAnswer": "b"
+          },
+          {
+            "question": "ert",
+            "options": {
+              "a": "erger",
+              "b": "erg",
+              "c": "ert",
+              "d": "qetrf"
+            },
+            "correctAnswer": "a"
+          }
+        ],
+        "date": "1/9/2025, 7:40:37 am",
+        "expiryDate": "2025-09-13T02:10:37.133Z",
+        "isActive": true
+      }
+    ]
+  },
+  "assignmentResults": {},
+  "history": {
+    "admin": [
+      {
+        "id": 1753581868311,
+        "text": "dasara",
+        "date": "27/7/2025, 7:34:28 am",
+        "file": "/uploads/1753581868276-509645540-Ashok Kumar Reddy Chagameddy_page-0001.jpg",
+        "fileName": "Ashok Kumar Reddy Chagameddy_page-0001.jpg",
+        "expiryDate": "2025-08-06T02:04:28.311Z",
+        "type": "holiday",
+        "originalDate": "27/7/2025, 7:34:28 am"
+      },
+      {
+        "id": 1753581894694,
+        "text": "you have 100000 payment due",
+        "date": "27/7/2025, 7:34:54 am",
+        "file": "/uploads/1753581894645-3186004-Ashok Kumar Reddy Chagameddy.pdf",
+        "fileName": "Ashok Kumar Reddy Chagameddy.pdf",
+        "rollNumbers": [
+          "10"
+        ],
+        "expiryDate": "2025-08-24T02:04:54.694Z",
+        "type": "payment-due",
+        "originalDate": "27/7/2025, 7:34:54 am"
+      },
+      {
+        "id": 1753758289494,
+        "text": "35322234",
+        "date": "29/7/2025, 8:34:49 am",
+        "file": null,
+        "fileName": null,
+        "rollNumbers": [
+          "10"
+        ],
+        "expiryDate": null,
+        "type": "payment-due",
+        "originalDate": "29/7/2025, 8:34:49 am"
+      },
+      {
+        "id": 1753841330707,
+        "text": "3600000",
+        "date": "30/7/2025, 7:38:50 am",
+        "file": null,
+        "fileName": null,
+        "rollNumbers": [
+          "30"
+        ],
+        "expiryDate": "2025-08-04T02:08:50.707Z",
+        "type": "payment-due",
+        "originalDate": "30/7/2025, 7:38:50 am"
+      }
+    ],
+    "faculty": {
+      "222p-2c": [
+        {
+          "id": 1753841580005,
+          "title": "physics",
+          "classCode": "2c",
+          "facultyCode": "222p-2c",
+          "questions": [
+            {
+              "question": "abcde",
+              "options": {
+                "a": "q",
+                "b": "w",
+                "c": "a",
+                "d": "f"
+              },
+              "correctAnswer": "c"
+            },
+            {
+              "question": "32423423",
+              "options": {
+                "a": "1",
+                "b": "9",
+                "c": "2",
+                "d": "0"
+              },
+              "correctAnswer": "c"
+            }
+          ],
+          "date": "30/7/2025, 7:43:00 am",
+          "expiryDate": "2025-08-06T02:13:00.005Z",
+          "isActive": true,
+          "type": "assignment-created",
+          "originalDate": "30/7/2025, 7:43:00 am"
+        }
+      ],
+      "222p-1a": [
+        {
+          "id": 1753844416158,
+          "classCode": "1a",
+          "facultyCode": "222p-1a",
+          "rollNumber": "10",
+          "fullName": "fdwer",
+          "fatherName": "ertqwer",
+          "examType": "Unit Test 1",
+          "subjects": {
+            "telugu": 20,
+            "hindi": 12,
+            "english": 14,
+            "mathematics": 3,
+            "science": 14,
+            "social": 12
+          },
+          "totalMarks": 75,
+          "maxMarks": 600,
+          "percentage": 13,
+          "date": "30/7/2025, 8:30:16 am",
+          "type": "progress-card",
+          "originalDate": "30/7/2025, 8:30:16 am"
+        },
+        {
+          "title": "maths assignment",
+          "text": "Assignment created: maths assignment",
+          "date": "1/9/2025, 7:40:37 am",
+          "type": "assignment-created",
+          "originalDate": "1/9/2025, 7:40:37 am"
+        },
+        {
+          "text": "Monthly attendance posted for Mandeep (10) - January 2025: 22/25 (88%)",
+          "date": "2025-09-01T02:58:34.253Z",
+          "type": "monthly-attendance",
+          "originalDate": "2025-09-01T02:58:34.253Z"
+        }
+      ],
+      "222P-5A": [
+        {
+          "text": "Monthly attendance posted for Mandeep (12) - July 2025: 15/20 (75%)",
+          "date": "2025-09-01T03:02:15.204Z",
+          "type": "monthly-attendance",
+          "originalDate": "2025-09-01T03:02:15.204Z"
+        }
+      ],
+      "222P-6B": [
+        {
+          "text": "Monthly attendance posted for Ram (22) - September 2025: 20/25 (80%)",
+          "date": "2025-09-01T03:03:03.837Z",
+          "type": "monthly-attendance",
+          "originalDate": "2025-09-01T03:03:03.837Z"
+        }
+      ]
+    }
+  },
+  "progressCards": {
+    "1a": [
+      {
+        "id": 1753844416158,
+        "classCode": "1a",
+        "facultyCode": "222p-1a",
+        "rollNumber": "10",
+        "fullName": "fdwer",
+        "fatherName": "ertqwer",
+        "examType": "Unit Test 1",
+        "subjects": {
+          "telugu": 20,
+          "hindi": 12,
+          "english": 14,
+          "mathematics": 3,
+          "science": 14,
+          "social": 12
+        },
+        "totalMarks": 75,
+        "maxMarks": 600,
+        "percentage": 13,
+        "date": "30/7/2025, 8:30:16 am"
+      }
+    ]
+  },
+  "monthlyAttendance": [
+    {
+      "id": 1756695514253.7112,
+      "classCode": "1a",
+      "facultyCode": "222p-1a",
+      "month": 1,
+      "year": 2025,
+      "studentName": "Mandeep",
+      "studentRoll": "10",
+      "totalWorkingDays": 25,
+      "attendedDays": 22,
+      "percentage": 88,
+      "postedAt": "2025-09-01T02:58:34.253Z"
+    },
+    {
+      "id": 1756695735204.3467,
+      "classCode": "5a",
+      "facultyCode": "222P-5A",
+      "month": 7,
+      "year": 2025,
+      "studentName": "Mandeep",
+      "studentRoll": "12",
+      "totalWorkingDays": 20,
+      "attendedDays": 15,
+      "percentage": 75,
+      "postedAt": "2025-09-01T03:02:15.204Z"
+    },
+    {
+      "id": 1756695783837.444,
+      "classCode": "6b",
+      "facultyCode": "222P-6B",
+      "month": 9,
+      "year": 2025,
+      "studentName": "Ram",
+      "studentRoll": "22",
+      "totalWorkingDays": 25,
+      "attendedDays": 20,
+      "percentage": 80,
+      "postedAt": "2025-09-01T03:03:03.837Z"
+    }
+  ]
+}

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viswbharathi High School - School Login</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%, #f8fafc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(99, 102, 241, 0.08);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { width: 20px; height: 20px; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 15px; height: 15px; left: 20%; animation-delay: 1s; }
+        .particle:nth-child(3) { width: 25px; height: 25px; left: 30%; animation-delay: 2s; }
+        .particle:nth-child(4) { width: 18px; height: 18px; left: 40%; animation-delay: 3s; }
+        .particle:nth-child(5) { width: 22px; height: 22px; left: 50%; animation-delay: 4s; }
+        .particle:nth-child(6) { width: 16px; height: 16px; left: 60%; animation-delay: 5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main container */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            box-shadow: 
+                0 20px 25px -5px rgba(0, 0, 0, 0.08),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            padding: 2.5rem;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 2;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Back button */
+        .back-btn {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(100, 116, 139, 0.1);
+            border: none;
+            border-radius: 10px;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #64748b;
+        }
+
+        .back-btn:hover {
+            background: rgba(100, 116, 139, 0.2);
+            transform: translateX(-2px);
+        }
+
+        /* QR Login indicator */
+        .qr-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 0.3rem;
+            animation: pulse 2s infinite;
+        }
+
+        .qr-indicator.show {
+            display: flex;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* School logo */
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 16px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+            animation: pulse 2s ease-in-out infinite alternate;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Typography */
+        .school-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e293b, #475569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Role selection */
+        .role-selection {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out 0.9s both;
+        }
+
+        .role-btn {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        .role-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .role-btn.admin {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .role-btn.admin:hover {
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .role-btn.faculty {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+        }
+
+        .role-btn.faculty:hover {
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .role-btn.student {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+        }
+
+        .role-btn.student:hover {
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Login form */
+        .login-form {
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .login-form.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            background: white;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .login-submit {
+            flex: 1;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .cancel-btn {
+            flex: 1;
+            background: rgba(100, 116, 139, 0.1);
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            padding: 0.8rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cancel-btn:hover {
+            background: rgba(100, 116, 139, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* Beautiful Alert Styles */
+        .alert-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .alert-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .alert-box {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .alert-overlay.show .alert-box {
+            transform: scale(1);
+        }
+
+        .alert-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        .alert-icon.error {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            color: #ef4444;
+        }
+
+        .alert-icon.success {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            color: #22c55e;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .alert-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+
+        .alert-message {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .alert-button {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .alert-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Loading state */
+        .loading {
+            position: relative;
+            pointer-events: none;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .loading .btn-text {
+            opacity: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+
+            .school-title {
+                font-size: 1.6rem;
+            }
+
+            .role-btn, .login-submit, .cancel-btn {
+                padding: 0.75rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+
+            .alert-box {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Your existing CSS goes here -->
+</head>
+<body>
+    <!-- Animated particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Main container -->
+    <div class="container">
+        <button class="back-btn" onclick="window.location.href='index.html'">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <!-- QR Login Indicator -->
+        <div class="qr-indicator" id="qrIndicator">
+            <i class="fas fa-qrcode"></i>
+            <span>QR Login Active</span>
+        </div>
+
+        <div class="logo">VB</div>
+        
+        <h1 class="school-title">School Portal</h1>
+        
+        <div class="role-selection" id="roleSelection">
+            <h2 class="subtitle">Select Your Role</h2>
+            <button class="role-btn admin" onclick="showLogin('admin')">
+                <i class="fas fa-user-shield"></i>
+                <span class="btn-text">Admin Login</span>
+            </button>
+            <button class="role-btn faculty" onclick="showLogin('faculty')">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span class="btn-text">Faculty Login</span>
+            </button>
+            <button class="role-btn student" onclick="showLogin('student')">
+                <i class="fas fa-user-graduate"></i>
+                <span class="btn-text">Student Login</span>
+            </button>
+        </div>
+
+        <div class="login-form" id="loginForm">
+            <h3 class="login-title" id="loginTitle"></h3>
+            <input type="text" class="login-input" id="loginCode" placeholder="Enter your login code" autocomplete="off">
+            <div class="form-buttons">
+                <button class="login-submit" onclick="processLogin()">
+                    <span class="btn-text">Login</span>
+                </button>
+                <button class="cancel-btn" onclick="hideLogin()">
+                    <span class="btn-text">Cancel</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- QR Processing indicator -->
+        <div class="qr-processing" id="qrProcessing" style="display: none;">
+            <div class="qr-spinner"></div>
+            <h3>Processing QR Login...</h3>
+            <p>Please wait while we authenticate your credentials.</p>
+        </div>
+    </div>
+
+    <!-- Beautiful Alert Modal -->
+    <div class="alert-overlay" id="alertOverlay">
+        <div class="alert-box">
+            <div class="alert-icon" id="alertIcon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 class="alert-title" id="alertTitle">Alert</h3>
+            <p class="alert-message" id="alertMessage">This is an alert message.</p>
+            <button class="alert-button" onclick="closeAlert()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        let currentRole = '';
+        let isQRLogin = false;
+        let qrProcessingTimeout;
+
+        // Check for QR code parameters on page load
+        window.addEventListener('load', function() {
+            checkQRParameters();
+            document.getElementById('loginCode').value = '';
+        });
+
+        function checkQRParameters() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const role = urlParams.get('role');
+            const code = urlParams.get('code');
+
+            if (role && code) {
+                isQRLogin = true;
+                document.getElementById('qrIndicator').classList.add('show');
+                
+                // Show QR processing screen
+                showQRProcessing();
+                
+                // Process QR login after a brief delay
+                qrProcessingTimeout = setTimeout(() => {
+                    processQRLogin(role, code);
+                }, 1500);
+            }
+        }
+
+        function showQRProcessing() {
+            document.getElementById('roleSelection').style.display = 'none';
+            document.getElementById('loginForm').classList.remove('show');
+            document.getElementById('qrProcessing').style.display = 'block';
+        }
+
+        function hideQRProcessing() {
+            document.getElementById('qrProcessing').style.display = 'none';
+            if (!isQRLogin) {
+                document.getElementById('roleSelection').style.display = 'flex';
+            }
+        }
+
+        function processQRLogin(role, code) {
+            console.log(`Processing QR Login - Role: ${role}, Code: ${code}`);
+            
+            let isValid = false;
+            let redirectPage = '';
+
+            // Validate based on role and code format
+            switch(role) {
+                case 'admin':
+                    isValid = code === '222p1a0521';
+                    redirectPage = 'admin.html';
+                    break;
+                    
+                case 'faculty':
+                    // Faculty code format: 222p-[numbers][letter]
+                    isValid = /^222p-\d+[a-z]$/i.test(code);
+                    redirectPage = 'faculty.html';
+                    if (isValid) {
+                        sessionStorage.setItem('facultyCode', code);
+                    }
+                    break;
+                    
+                case 'student':
+                    // Student code format: 222p-[year][section]-[roll]
+                    isValid = /^222p-\d+[a-z]-\d+$/i.test(code);
+                    redirectPage = 'student.html';
+                    if (isValid) {
+                        sessionStorage.setItem('studentCode', code);
+                    }
+                    break;
+                    
+                default:
+                    isValid = false;
+            }
+
+            hideQRProcessing();
+
+            if (isValid) {
+                showAlert('success', 'QR Login Successful!', 
+                    `Welcome! Redirecting to your ${role} dashboard...`);
+                
+                // Clear URL parameters after successful login
+                if (window.history && window.history.replaceState) {
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+                
+                setTimeout(() => {
+                    window.location.href = redirectPage;
+                }, 2000);
+            } else {
+                showAlert('error', 'Invalid QR Code', 
+                    `The QR code contains invalid credentials for ${role}. Please contact your administrator.`);
+                
+                // Reset the page state
+                setTimeout(() => {
+                    isQRLogin = false;
+                    document.getElementById('qrIndicator').classList.remove('show');
+                    document.getElementById('roleSelection').style.display = 'flex';
+                }, 3000);
+            }
+        }
+
+        function showLogin(role) {
+            if (isQRLogin) return; // Don't allow manual selection during QR login
+
+            currentRole = role;
+            
+            // Hide role selection with animation
+            document.getElementById('roleSelection').style.opacity = '0';
+            document.getElementById('roleSelection').style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                document.getElementById('roleSelection').style.display = 'none';
+                document.getElementById('loginForm').classList.add('show');
+                
+                // Set title with icon
+                const titleElement = document.getElementById('loginTitle');
+                const icons = {
+                    admin: 'fas fa-user-shield',
+                    faculty: 'fas fa-chalkboard-teacher',
+                    student: 'fas fa-user-graduate'
+                };
+                
+                titleElement.innerHTML = `<i class="${icons[role]}"></i> ${role.charAt(0).toUpperCase() + role.slice(1)} Login`;
+                
+                // Set role-specific placeholder
+                const loginInput = document.getElementById('loginCode');
+                loginInput.value = '';
+                
+                const placeholders = {
+                    admin: 'Enter admin code',
+                    faculty: 'Enter faculty code (e.g., 222p-101a)',
+                    student: 'Enter student code (e.g., 222p-1a-10)'
+                };
+                
+                loginInput.placeholder = placeholders[role];
+                loginInput.focus();
+            }, 300);
+        }
+
+        function hideLogin() {
+            if (isQRLogin) return; // Don't allow cancellation during QR login
+
+            document.getElementById('loginForm').classList.remove('show');
+            document.getElementById('loginCode').value = '';
+            
+            setTimeout(() => {
+                document.getElementById('roleSelection').style.display = 'flex';
+                document.getElementById('roleSelection').style.opacity = '1';
+                document.getElementById('roleSelection').style.transform = 'translateY(0)';
+                currentRole = '';
+            }, 300);
+        }
+
+        function showAlert(type, title, message) {
+            const overlay = document.getElementById('alertOverlay');
+            const icon = document.getElementById('alertIcon');
+            const titleEl = document.getElementById('alertTitle');
+            const messageEl = document.getElementById('alertMessage');
+            
+            // Set icon based on type
+            if (type === 'error') {
+                icon.className = 'alert-icon error';
+                icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+            } else if (type === 'success') {
+                icon.className = 'alert-icon success';
+                icon.innerHTML = '<i class="fas fa-check-circle"></i>';
+            }
+            
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            
+            overlay.classList.add('show');
+        }
+
+        function closeAlert() {
+            document.getElementById('alertOverlay').classList.remove('show');
+        }
+
+        function processLogin() {
+            const code = document.getElementById('loginCode').value.trim();
+            const submitBtn = document.querySelector('.login-submit');
+            
+            if (!code) {
+                showAlert('error', 'Login Failed', 'Please enter your login code.');
+                return;
+            }
+            
+            // Add loading state
+            submitBtn.classList.add('loading');
+            
+            // Simulate processing delay
+            setTimeout(() => {
+                submitBtn.classList.remove('loading');
+                
+                let isValid = false;
+                let redirectPage = '';
+                
+                if (currentRole === 'admin') {
+                    isValid = code === '222p1a0521';
+                    redirectPage = 'admin.html';
+                    
+                    if (!isValid) {
+                        showAlert('error', 'Invalid Admin Code', 
+                            'The admin code you entered is incorrect. Please try again.');
+                    }
+                } else if (currentRole === 'faculty') {
+                    isValid = /^222p-\d+[a-z]$/i.test(code);
+                    redirectPage = 'faculty.html';
+                    
+                    if (isValid) {
+                        sessionStorage.setItem('facultyCode', code);
+                    } else {
+                        showAlert('error', 'Invalid Faculty Code', 
+                            'Please enter a valid faculty code in format: 222p-101a');
+                    }
+                } else if (currentRole === 'student') {
+                    isValid = /^222p-\d+[a-z]-\d+$/i.test(code);
+                    redirectPage = 'student.html';
+                    
+                    if (isValid) {
+                        sessionStorage.setItem('studentCode', code);
+                    } else {
+                        showAlert('error', 'Invalid Student Code', 
+                            'Please use the correct format: 222p-1a-10 (year-section-roll)');
+                    }
+                }
+                
+                if (isValid) {
+                    showAlert('success', 'Login Successful', 
+                        `Welcome! Redirecting to your ${currentRole} dashboard...`);
+                    setTimeout(() => {
+                        window.location.href = redirectPage;
+                    }, 2000);
+                } else {
+                    // Clear the input after failed attempt
+                    document.getElementById('loginCode').value = '';
+                }
+            }, 1000);
+        }
+
+        // Handle Enter key press
+        document.getElementById('loginCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                processLogin();
+            }
+        });
+
+        // Close alert on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAlert();
+            }
+        });
+
+        // Close alert when clicking outside
+        document.getElementById('alertOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAlert();
+            }
+        });
+
+        // Clear form when going back to role selection
+        window.addEventListener('pageshow', function() {
+            if (!isQRLogin) {
+                document.getElementById('loginCode').value = '';
+            }
+        });
+
+        // Clean up timeout if user navigates away
+        window.addEventListener('beforeunload', function() {
+            if (qrProcessingTimeout) {
+                clearTimeout(qrProcessingTimeout);
+            }
+        });
+    </script>
+</body>
+</html>
+</html>
